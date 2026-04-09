@@ -1,0 +1,25 @@
+{
+  "name": "projexia_backend",
+  "version": "1.0.0",
+  "description": "Project management basecamp pr",
+  "main": "index.js",
+  "type": "module", 
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/01Adityasoni/projexia_backend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/01Adityasoni/projexia_backend/issues"
+  },
+  "homepage": "https://github.com/01Adityasoni/projexia_backend#readme",
+  "dependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
