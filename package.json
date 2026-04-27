@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Project management basecamp pr",
   "main": "index.js",
-  "type": "module", 
+  "type": "module",
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js"
@@ -21,5 +21,8 @@
   "homepage": "https://github.com/01Adityasoni/projexia_backend#readme",
   "dependencies": {
     "nodemon": "^3.1.14"
+  },
+  "devDependencies": {
+    "prettier": "3.8.3"
   }
 }
