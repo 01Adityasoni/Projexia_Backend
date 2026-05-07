@@ -1,5 +1,8 @@
 import express from "express";
 import cors from "cors";
+import healthcheckRoutes from "./routes/healthcheck.routes.js";
+import authRoutes from "./routes/auth.routes.js";
+
 
 
 
@@ -21,9 +24,9 @@ app.use(cors({
 })); // app.use(cors()) is a middleware function that enables Cross-Origin Resource Sharing (CORS) in an Express application. CORS is a security feature implemented by web browsers that restricts web pages from making requests to a different domain than the one that served the web page. By using app.use(cors()), you allow your server to accept requests from different origins, which is essential for enabling communication between your frontend and backend when they are hosted on different domains or ports. This is particularly important in modern web applications where the frontend and backend are often developed and deployed separately.
 
 
+app.use("/api/v1/healthcheck" , healthcheckRoutes); // app.use("/api/v1/healthcheck", healthcheckRoutes) is a middleware function that mounts the healthcheckRoutes router on the specified path. This means that any requests made to "/api/v1/healthcheck" will be handled by the routes defined in the healthcheckRoutes router. This is a common practice in Express applications to organize routes into separate modules for better maintainability and scalability. In this case, it allows you to keep all health check related routes in a dedicated file (healthcheck.routes.js) and easily manage them without cluttering the main application file (app.js).
 
-
-
+app.use("/api/v1/auth" , authRoutes); // app.use("/api/v1/auth", authRoutes) is a middleware function that mounts the authRoutes router on the specified path. This means that any requests made to "/api/v1/auth" will be handled by the routes defined in the authRoutes router. This is a common practice in Express applications to organize routes into separate modules for better maintainability and scalability. In this case, it allows you to keep all authentication-related routes in a dedicated file (auth.routes.js) and easily manage them without cluttering the main application file (app.js).
 
 app.get("/" , (req,res) => {
     res.send("Hello World");
