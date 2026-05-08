@@ -131,5 +131,20 @@ const login = asyncHandler(async (req, res) => {
 })
 
 
+const logout = asyncHandler(async (req, res) => {
+    await User.findByIdAndUpdate(req.user._id, {
+        refreshToken: null
+    }, {
+        returnDocument: 'after',
+        runValidators: true
+    }); 
+    const options = {
+        httpOnly: true,
+        secure: true,
+    }
+    return res.status(200).cookie("accessToken" , null , options).clearCookie("accessToken" , options).clearCookie("refreshToken" , options).json(new ApiResponse(200, null, 'Logout successful'));
+})
 
-export { registerUser , login };
+
+
+export { registerUser , login , logout };
