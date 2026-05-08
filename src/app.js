@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import healthcheckRoutes from "./routes/healthcheck.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import cookieParser from "cookie-parser";
+import errorHandler from "./middlewares/error.middleware.js";
 
 
 
@@ -14,7 +16,7 @@ app.use(express.json({limit: "16kb"})); // app.use(express.json()) is a built-in
 app.use(express.urlencoded({extended: true , limit: "16kb"  }));// app.use(express.urlencoded()) is a built-in middleware function in Express that parses incoming requests with URL-encoded payloads (such as form submissions) and makes the data available in req.body. The {extended: true} option allows for parsing of nested objects, which can be useful for handling complex form data. If extended is set to false, the parsing will only support simple key-value pairs. This middleware is essential for processing form data sent via POST requests.
 app.use(express.static("public")); // app.use(express.static("public")) is a built-in middleware function in Express that serves static files from the specified directory, in this case, "public". When a request is made for a file that exists in the "public" directory, Express will automatically serve that file without needing to define a specific route for it. This is commonly used to serve assets like images, CSS files, and JavaScript files that are part of the frontend of a web application.
 
-
+app.use(cookieParser()); // app.use(cookieParser()) is a middleware function that parses cookies attached to the client request object. It populates the req.cookies property with an object containing the cookies sent by the client. This allows you to easily access and manipulate cookies in your Express application, which is often necessary for handling user sessions, authentication, and other features that rely on cookies for storing information on the client side
 // cors confiquration
 app.use(cors({
     origin: process.env.CORS_ORIGIN?.split(",") || "http://localhost:5173", // Set the allowed origin(s) for CORS. This can be a single origin or an array of origins. If the CORS_ORIGIN environment variable is defined, it will be split by commas to create an array of allowed origins. If CORS_ORIGIN is not defined, it defaults to "http://localhost:5173", which is commonly used for local development with frontend frameworks like React or Vue.js.  
@@ -35,5 +37,8 @@ app.get("/" , (req,res) => {
 app.get("/start" , (req,res) => {
     res.send("Server is starting...");
 })
+
+// Global error handler (must be registered after routes)
+app.use(errorHandler);
 
 export default app;

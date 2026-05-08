@@ -89,4 +89,47 @@ res.status(201).json(new ApiResponse(201, 'User registered successfully', create
 
 })
 
-export { registerUser };
+
+
+
+
+
+
+
+
+
+const login = asyncHandler(async (req, res) => {
+    const {email, password , username} = req.body;
+
+    if(!email || !username) {
+        throw new ApiError(400, 'Email or username is required');
+    }
+
+   const user =  await User.findOne({email });
+    if(!user){
+        throw new ApiError(404, 'User not found');
+    }
+
+    const isPasswordCorrect = await user.isPasswordValid(password);
+    if(!isPasswordCorrect){
+        throw new ApiError(401, 'Invalid password');
+    }
+
+   const {accessToken , refreshToken} = await generateAccessAndRefreshTokens(user._id);
+
+   const loggedinUser = await User.findById(user._id).select('-password -refreshToken -emailVerificationToken -emailVerificationTokenExpiry -forgotPasswordToken -forgotPasswordTokenExpiry');
+
+
+   const options = {
+    httpOnly: true,
+    secure: true,
+
+   }
+   return res.status(200).cookie("accessToken" , accessToken , options).cookie("refreshToken" , refreshToken , options).json(new ApiResponse(200, {accessToken, refreshToken, user: loggedinUser}, 'Login successful'));
+
+
+})
+
+
+
+export { registerUser , login };
